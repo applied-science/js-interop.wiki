@@ -8,3 +8,7 @@ A three part series from 2011 on Google Closure Compiler property renaming:
 - [Part 3](http://closuretools.blogspot.com/2011/01/property-by-any-other-name-part-3.html), 2011's state-of-the-art property renaming tools
 
 About [Type Based Property Renaming](https://github.com/google/closure-compiler/wiki/Type-Based-Property-Renaming), which were enabled by default in 2015
+
+### Active problems
+
+- use of `goog.reflect.objectProperty` does not prevent function inlining. see https://github.com/google/closure-compiler/issues/2437
