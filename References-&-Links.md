@@ -11,4 +11,4 @@ About [Type Based Property Renaming](https://github.com/google/closure-compiler/
 
 ### Active problems
 
-- use of `goog.reflect.objectProperty` does not prevent function inlining. see https://github.com/google/closure-compiler/issues/2437
+- use of `goog.reflect.objectProperty` does not prevent function inlining. see: https://github.com/google/closure-compiler/issues/2437, https://github.com/google/closure-compiler/issues/2751
