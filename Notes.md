@@ -1,3 +1,30 @@
+
+### On Performance
+
+I have tried to tune the macros so that they emit code (via :advanced compilation) that's similar to what you might write by hand in javascript, so that you can use this even for relatively performance-sensitive code. 
+
+For _very_ performance-sensitive contexts, you can forego null-safety by using "unchecked" operations, which will throw errors if passed `nil`. Two are available in js-interop: `j/unchecked-get` and `j/unchecked-set`, used as follows:
+
+```
+(j/unchecked-get o :someKey) ;; returns `o`
+(j/unchecked-get o .-someKey) ;; works with renamable keys
+
+(j/unchecked-set o :a 10 :b 20) ;; can set multiple properties at once
+(j/unchecked-set o .-a 10 .-b 20)
+```
+These are not recommended unless you really need them. 
+
+### On renamable vs. static keys
+
+The general rule is that you should use "renamable" keys (ie. use dot-syntax, like `.-someKey`) for code that is run through the Closure compiler, which usually means ClojureScript code. 
+
+Objects created using js literal syntax, like `#js:{:hello "world}`, do _not_ have renamable keys, so you should use string/keyword keys to access them. Similarly, objects created from parsing JSON, for example data that you fetch from an API, are also not renamable.
+
+```
+(-> (fetch-post ...)
+    (.then (fn [post] (j/get post :title))))
+```
+
 ### Extending the global `object`
 
 It's possible to implement `ILookup` for "all" JavaScript objects, as explained by Mike Fikes [here](https://stackoverflow.com/questions/49726019/can-you-destructure-a-javascript-object-in-clojurescript/49848352#4984835). This will only have an effect on plain objects whose prototype is `js/Object`, _not_ for any other kind of object (eg. it won't work for browser events or React components). It also mutates the global `js/Object`.
