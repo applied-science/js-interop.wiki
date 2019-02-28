@@ -1,10 +1,16 @@
 ## More notes
 
-
 ### Extending the global `object`
 
-Another way to get `lookups` to work with javascript objects is to extend the global `object` type to support the `ILookup` protocol, as explained by [@mfikes](https://twitter.com/mfikes?lang=en)  https://stackoverflow.com/questions/49726019/can-you-destructure-a-javascript-object-in-clojurescript/49848352#49848352
+It's possible to implement `ILookup` for "all" JavaScript objects, as explained by [@mfikes](https://twitter.com/mfikes?lang=en) [here](https://stackoverflow.com/questions/49726019/can-you-destructure-a-javascript-object-in-clojurescript/49848352#4984835). 
 
+Notes:
+
+- This will only have an effect on plain objects whose prototype is `js/Object`, _not_ for any other kind of object. It won't work for browser events or React components.
+- it mutates the global js/Object
+- it won't work with renamable keys
+
+How it's done:
 > Associative destructuring is based on get, which can be mapped onto goog.object/get for JavaScript objects by extending them to ILookup:
 > ```
 > (extend-type object
@@ -14,8 +20,3 @@ Another way to get `lookups` to work with javascript objects is to extend the gl
 >     (goog.object/get o (name k)))
 >   ([o k not-found] 
 >     (goog.object/get o (name k) not-found))))
-
-Things to know about this approach:
-- it mutates the global js/Object
-- it won't work with renamable keys
-- it will only apply to "plain" javascript objects, and so won't help if you are trying to read keys from any other kind of object, like a React `Component` or a browser `Event`. Of course, you could also mutate these types in a similar fashion, `(extend-type react/Component ILookup ...)`
