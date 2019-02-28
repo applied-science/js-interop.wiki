@@ -2,7 +2,7 @@
 
 ### Extending the global `object`
 
-It's possible to implement `ILookup` for "all" JavaScript objects, as explained by [@mfikes](https://twitter.com/mfikes?lang=en) [here](https://stackoverflow.com/questions/49726019/can-you-destructure-a-javascript-object-in-clojurescript/49848352#4984835). 
+It's possible to implement `ILookup` for "all" JavaScript objects, as explained by Mike Fikes (https://twitter.com/mfikes?lang=en) [here](https://stackoverflow.com/questions/49726019/can-you-destructure-a-javascript-object-in-clojurescript/49848352#4984835). 
 
 Notes:
 
