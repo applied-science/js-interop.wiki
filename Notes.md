@@ -1,4 +1,3 @@
-## More notes
 
 ### Extending the global `object`
 
