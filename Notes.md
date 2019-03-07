@@ -1,4 +1,3 @@
-
 ### On Performance
 
 I have tried to tune the macros so that they emit code (via :advanced compilation) that's similar to what you might write by hand in javascript, so that you can use this even for relatively performance-sensitive code. 
@@ -39,3 +38,9 @@ How it's done:
 >     (goog.object/get o (name k)))
 >   ([o k not-found] 
 >     (goog.object/get o (name k) not-found))))
+
+### On Lookup semantics
+
+One thing js-interop does that is simply not possible using other tools is provide "lookup" semantics for host-interop (dot) keys. Using this feature looks like this: `(j/get o :someKey :not-found)`. Following Clojure's lookup semantics  means that we must return the `:not-found` value when `:someKey` is not contained by the object, regardless of what value `:someKey` may have, even if it is `nil`. The presence of a key is distinguished from its value.
+
+Implementing this requires using the Closure Compiler reflection tool `goog.reflect/objectProperty`. At compile time, it can tell us what a given key will be _renamed_ to. An expression like `(.-someProperty x)` is going to compile to something like `x.Gx`. In this case, the `reflect/objectProperty` function would tell us that `someProperty` => `Gx`.
